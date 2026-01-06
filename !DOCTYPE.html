@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내가 지존다크재현을 정말로 사랑해서 만든 사이트</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Pretendard', sans-serif;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .screen {
+            position: absolute;
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            visibility: hidden; opacity: 0;
+        }
+
+        .active { visibility: visible; opacity: 1; }
+
+        /* 화면 1 */
+        #screen1 { background: url('지다재.jpg') no-repeat center/cover; }
+        .overlay { background: rgba(0,0,0,0.4); width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .cta-btn {
+            margin-top: 20px; padding: 15px 40px;
+            font-size: 1.5rem; font-weight: bold;
+            background: #0047FF; color: white; border: none;
+            cursor: pointer; border-radius: 50px;
+            transition: transform 0.2s;
+        }
+        .cta-btn:hover { transform: scale(1.1); background: #00d4ff; }
+
+        /* 화면 2 */
+        .big-text { font-size: 3rem; font-weight: 900; text-shadow: 0 0 20px #0047FF; }
+
+        /* 화면 3 (링크) */
+        .link-container { display: flex; width: 80%; gap: 20px; }
+        .link-box {
+            flex: 1; padding: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #0047FF;
+            border-radius: 20px;
+            text-decoration: none; color: white;
+            font-size: 1.2rem; word-break: break-all;
+        }
+
+        /* 화면 5 (선택지) */
+        .split-container { display: flex; width: 100%; height: 100%; }
+        .choice {
+            flex: 1; display: flex; justify-content: center; align-items: center;
+            font-size: 5rem; font-weight: bold; cursor: pointer;
+            transition: 0.3s;
+        }
+        .blue { background-color: #0047FF; }
+        .red { background-color: #FF0000; }
+        .choice:hover { font-size: 6rem; filter: brightness(1.2); }
+
+        /* 최종 결과 */
+        .final-msg { font-size: 2rem; padding: 20px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="screen active">
+        <div class="overlay">
+            <h1 style="font-size: 4rem; text-shadow: 0 0 10px #fff;">지존다크재현과 함께<br>세계를 정복하시오!</h1>
+            <button class="cta-btn" onclick="nextScreen(2)">아주 빠르게 들어가기</button>
+        </div>
+    </div>
+
+    <div id="screen2" class="screen">
+        <div class="big-text">지존다크재현은 틱톡, 오픈채팅방 등등<br>어디든지 있습니다!</div>
+        <p style="margin-top: 20px;">(화면을 클릭하세요)</p>
+    </div>
+
+    <div id="screen3" class="screen">
+        <div class="link-container">
+            <a href="https://www.tiktok.com/@zizondarkjaehyun" target="_blank" class="link-box">TikTok: @zizondarkjaehyun</a>
+            <a href="https://open.kakao.com/o/gtBlDCvh" target="_blank" class="link-box">Open Chat: 지존다크재현</a>
+        </div>
+        <p style="margin-top: 40px;">(화면을 클릭하세요)</p>
+    </div>
+
+    <div id="screen4" class="screen">
+        <div class="big-text" id="god-text">지존다크재현은 '신' 이다</div>
+    </div>
+
+    <div id="screen5" class="screen">
+        <div class="split-container">
+            <div class="choice blue" onclick="finalResult('good')">1</div>
+            <div class="choice red" onclick="finalResult('bad')">2</div>
+        </div>
+    </div>
+
+    <div id="screen-final" class="screen">
+        <div id="result-content" class="final-msg"></div>
+    </div>
+
+    <script>
+        function nextScreen(num) {
+            const current = document.querySelector('.screen.active');
+            const next = document.getElementById('screen' + num);
+
+            gsap.to(current, { opacity: 0, scale: 0.8, duration: 0.5, onComplete: () => {
+                current.classList.remove('active');
+                next.classList.add('active');
+                gsap.fromTo(next, { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.7)" });
+            }});
+        }
+
+        // 클릭 이벤트 트리거들
+        document.getElementById('screen2').addEventListener('click', () => nextScreen(3));
+        document.getElementById('screen3').addEventListener('click', () => {
+            nextScreen(4);
+            setTimeout(() => nextScreen(5), 2000); // 2초 뒤 자동 이동
+        });
+
+        function finalResult(type) {
+            const current = document.getElementById('screen5');
+            const final = document.getElementById('screen-final');
+            const content = document.getElementById('result-content');
+
+            if(type === 'good') {
+                content.innerHTML = `
+                    <h1 style="color:#00d4ff">당신은 자격이 있습니다!</h1>
+                    <p>틱톡: <a href="https://www.tiktok.com/@zizondarkjaehyun" style="color:#fff">이동하기</a></p>
+                    <p>오픈채팅: <a href="https://open.kakao.com/o/gtBlDCvh" style="color:#fff">이동하기</a></p>
+                `;
+            } else {
+                content.innerHTML = `<h1 style="color:#ff4d4d">이런 극우! 나가라!<br>찢재명 간첩 김현지 만세!</h1>`;
+            }
+
+            gsap.to(current, { opacity: 0, x: -100, duration: 0.5, onComplete: () => {
+                current.classList.remove('active');
+                final.classList.add('active');
+                gsap.fromTo(final, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1 });
+            }});
+        }
+    </script>
+</body>
+</html>
